@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>드라베녹스 · 같이 요새 지키자</title>
+<meta property="og:type" content="website"><meta property="og:title" content="드라베녹스에서 같이 요새 지키자!"><meta property="og:description" content="여섯 명이 요새 하나를 함께 지키는 타워 디펜스. 눌러서 친구 방으로 들어와."><meta property="og:image" content="https://mudzip103-ctrl.github.io/dravenox/play.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#070a14;color:#eef2fb;font:17px/1.6 system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;text-align:center}
+.hero{width:100%;max-width:560px;display:block;margin:0 auto;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+main{max-width:420px;margin:-26px auto 0;padding:0 20px 60px;position:relative}h1{margin:0;font-size:27px;line-height:1.3;color:#ffe9c0}p{margin:8px 0;color:#aab6d0}
+.room{margin:20px 0;padding:16px;border:1px solid #d9b36a88;border-radius:14px;background:#121a2e}.room b{display:block;font-size:48px;letter-spacing:.22em;text-indent:.22em;line-height:1.2;color:#4fe8cc}.room span{color:#aab6d0}
+a.b,button{display:block;width:100%;margin:12px 0 0;padding:16px;border:0;border-radius:14px;font:700 19px/1.3 inherit;font-family:inherit;color:#fff;text-decoration:none;cursor:pointer}
+.go{background:#18a88e}.get{background:#b8621c}button.c{background:#26314f;font-size:16px;padding:12px}
+ol{text-align:left;padding-left:22px;color:#c9d4ee}li{margin:6px 0}small{color:#8f9bb5}nav a{color:#7fe6da;margin:0 8px;font-size:14px}[hidden]{display:none!important}
+</style></head><body>
+<img class="hero" src="play.jpg" width="1200" height="630" alt="">
+<main>
+<h1 id="h">같이 요새 지키자!</h1><p id="s">드라베녹스 · 6인 용의 요새 (시험판)</p>
+<div class="room" id="room" hidden><span id="rl">방 번호</span><b id="r"></b><span id="n"></span></div>
+<a class="b go" id="go" href="#">게임 열고 방에 들어가기</a>
+<a class="b get" id="get" href="https://testflight.apple.com/join/eYGHGym1">처음이면 먼저 설치하기</a>
+<button class="c" id="copy" hidden>방 번호 복사</button>
+<ol id="how"><li>처음이면 설치하기를 눌러 TestFlight에서 받아줘.</li><li>아이폰 설정에서 게임센터에 로그인해줘.</li><li>이 페이지로 돌아와 초록 버튼을 누르면 친구 방으로 들어가.</li></ol>
+<p><small id="f">버튼이 안 되면 게임 첫 화면의 '6인 요새'에서 방 번호와 사람 수를 똑같이 고르고 들어가면 돼. 지금은 아이폰만 할 수 있어.</small></p>
+<nav><a href="index.html">고객지원</a><a href="privacy.html">개인정보처리방침</a></nav>
+</main>
+<script>
+(function(){var q=new URLSearchParams(location.search),r=q.get('r')||'',n=q.get('n')||'',$=function(i){return document.getElementById(i)},ok=/^\d{4}$/.test(r),k=/^[2-6]$/.test(n)?n:'2',en=!/^ko/i.test(navigator.language||'ko');
+if(en){document.documentElement.lang='en';document.title='DRAVENOX · Hold the keep together';$('h').textContent='Hold the keep with me!';$('s').textContent='DRAVENOX · Dragon Keep for six (trial)';$('rl').textContent='Room';$('go').textContent='Open the game and join';$('get').textContent='First time? Install it';$('copy').textContent='Copy the room number';$('f').textContent="If the button does nothing, open Dragon Keep on the game's first screen and pick the same number and count. iPhone only for now.";$('how').innerHTML='<li>First time: install it from TestFlight.</li><li>Sign in to Game Center in the Settings app.</li><li>Come back here and tap the green button to join your friend.</li>'}
+if(ok){$('room').hidden=false;$('copy').hidden=false;$('r').textContent=r;$('n').textContent=en?k+' players':k+'명이 함께';$('go').href='dravenox://play?r='+r+'&n='+k;$('copy').onclick=function(){var b=this,t=b.textContent;if(navigator.clipboard)navigator.clipboard.writeText(r).then(function(){b.textContent='✓ '+r;setTimeout(function(){b.textContent=t},1500)})}}else $('go').hidden=true})();
+</script></body></html>
